@@ -103,7 +103,7 @@
     </script>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0f8eb45b9e884118b55e8c2ccd7ce14e"}'></script>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=room-choice">
     <script>
         (function(){
             var t = localStorage.getItem('theme');
@@ -159,14 +159,23 @@
 
     <section class="section booking-section" id="book"><div class="container">
                 <div class="contact-form-wrapper">
-                    <div class="booking-intro" id="bookingHeading">
-                        <p class="booking-kicker">Zimmer & Poolhaus</p>
-                        <h2>Reisedaten & Verfügbarkeit</h2>
-                        <p>Wählen Sie die Unterkunft, dann Reisedaten und Gäste. Prüfen Sie Preis und Bedingungen vor der Bestätigung.</p>
+                    <div class="booking-intro" id="bookingHeading" tabindex="-1">
+                        <h2>Zimmer auswählen</h2>
+                        <div class="booking-rooms">
+                            <a data-book-room="101" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=de&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a514d" target="_blank" rel="noopener"><strong>101 · Deluxe</strong><small>Zimmer C</small></a>
+                            <a data-book-room="102" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=de&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a494d" target="_blank" rel="noopener"><strong>102 · King</strong><small>Zimmer A</small></a>
+                            <a data-book-room="103" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=de&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a4d4d" target="_blank" rel="noopener"><strong>103 · Queen</strong><small>Zimmer B</small></a>
+                            <a data-book-room="pool-house" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=de&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a554d" target="_blank" rel="noopener"><strong>Poolhaus</strong><small>Zimmer D</small></a>
+                        </div>
+                        <div class="booking-actions">
+                            <a href="mailto:info@villa-pomona-bled.com?subject=Villa%20Pomona%20%7C%20Ganze%20Villa">Ganze Villa anfragen</a>
+                            <a class="booking-open" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=de&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0" target="_blank" rel="noopener">Im neuen Tab öffnen ↗</a>
+                        </div>
                     </div>
                     <div class="bentral-widget" id="bentralBooking">
-                        <script src="//www.bentral.com/service/embed/booking.js?id=5f444d324e675f4e&amp;width=full&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0"></script>
+                        <iframe title="Buchungsformular für Villa Pomona" src="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=de&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0" loading="lazy" width="100%" height="760"></iframe>
                     </div>
+                    <p class="booking-terms">Prüfen Sie vor der Bestätigung den Preis und die Bedingungen für Ihre Reisedaten.</p>
                 </div>
     </div></section>
 
@@ -190,7 +199,7 @@
                         <ul class="suite-features">
                             <li>Doppelbett</li><li>Gartenblick</li><li>Pool- &amp; Saunazugang</li><li>TV</li><li>WLAN</li><li>Minibar</li><li>Kaffeemaschine</li><li>Wasserkocher</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Verfügbarkeit prüfen</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="101">Verfügbarkeit prüfen</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -205,7 +214,7 @@
                         <ul class="suite-features">
                             <li>Eigener Balkon</li><li>Poolblick</li><li>Pool- &amp; Saunazugang</li><li>TV</li><li>WLAN</li><li>Minibar</li><li>Kaffeemaschine</li><li>Wasserkocher</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Verfügbarkeit prüfen</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="102">Verfügbarkeit prüfen</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -220,7 +229,7 @@
                         <ul class="suite-features">
                             <li>Private Terrasse</li><li>Bergblick</li><li>Pool- &amp; Saunazugang</li><li>TV</li><li>WLAN</li><li>Minibar</li><li>Kaffeemaschine</li><li>Wasserkocher</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Verfügbarkeit prüfen</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="103">Verfügbarkeit prüfen</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -235,7 +244,7 @@
                         <ul class="suite-features">
                             <li>Private Terrasse</li><li>Smart-TV</li><li>Badewanne</li><li>Direkter Poolzugang</li><li>Saunazugang</li><li>WLAN</li><li>Minibar</li><li>Kaffeemaschine</li><li>Wasserkocher</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Verfügbarkeit prüfen</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="pool-house">Verfügbarkeit prüfen</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -268,25 +277,25 @@
                 <details class="availability-card" data-room="Schlafzimmer 101">
                     <summary><h3>Schlafzimmer 101 &mdash; Deluxe-Doppelzimmer</h3><span class="calendar-toggle"><span class="calendar-show">Kalender anzeigen</span><span class="calendar-hide">Kalender ausblenden</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Seitlich wischen, um alle Monate zu sehen.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a514d&last=true&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Verfügbarkeit prüfen</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="101">Verfügbarkeit prüfen</a>
                     </div>
                 </details>
                 <details class="availability-card" data-room="Schlafzimmer 102">
                     <summary><h3>Schlafzimmer 102 &mdash; King Suite mit Poolblick</h3><span class="calendar-toggle"><span class="calendar-show">Kalender anzeigen</span><span class="calendar-hide">Kalender ausblenden</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Seitlich wischen, um alle Monate zu sehen.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a494d&last=true&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Verfügbarkeit prüfen</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="102">Verfügbarkeit prüfen</a>
                     </div>
                 </details>
                 <details class="availability-card" data-room="Schlafzimmer 103">
                     <summary><h3>Schlafzimmer 103 &mdash; Queen Suite mit Poolblick</h3><span class="calendar-toggle"><span class="calendar-show">Kalender anzeigen</span><span class="calendar-hide">Kalender ausblenden</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Seitlich wischen, um alle Monate zu sehen.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a4d4d&last=true&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Verfügbarkeit prüfen</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="103">Verfügbarkeit prüfen</a>
                     </div>
                 </details>
                 <details class="availability-card" data-room="Poolhaus">
                     <summary><h3>Poolhaus &mdash; Pool-Studio</h3><span class="calendar-toggle"><span class="calendar-show">Kalender anzeigen</span><span class="calendar-hide">Kalender ausblenden</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Seitlich wischen, um alle Monate zu sehen.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a554d&last=true&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Verfügbarkeit prüfen</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="pool-house">Verfügbarkeit prüfen</a>
                     </div>
                 </details>
             </div>
@@ -565,7 +574,7 @@
             <div class="section-header">
                 <span class="section-tag">Preise</span>
                 <h2 class="section-title">Unsere <em>Preise</em></h2>
-                <p class="section-desc">Zusätzliche Dienstleistungen und Gebühre. Zimmerpreise finden Sie auf den Karten oben.</p>
+                <p class="section-desc">Zusätzliche Leistungen und Gebühren. Wählen Sie Zimmer und Reisedaten im Buchungsformular für den Gesamtpreis.</p>
             </div>
             <div class="bentral-widget bentral-pricelist">
                 <script src="//www.bentral.com/service/embed/price-list.js?id=5f444d324e675f4e&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script>
@@ -601,7 +610,7 @@
                     <p>Ein friedliches Villa-Retreat im ruhigsten Viertel Bleds.</p>
                 </div>
                 <div class="footer-links"><h3>Erkunden</h3><ul><li><a href="#bedrooms">Schlafzimmer</a></li><li><a href="#gallery">Galerie</a></li></ul></div>
-                <div class="footer-links"><h3>Besuchen</h3><ul><li><a href="#location">Lage</a></li><li><a href="#contact">Kontakt</a></li><li><a href="#contact">Jetzt buchen</a></li></ul></div>
+                <div class="footer-links"><h3>Besuchen</h3><ul><li><a href="#location">Lage</a></li><li><a href="#contact">Kontakt</a></li><li><a href="#bedrooms">Jetzt buchen</a></li></ul></div>
                 <div class="footer-links"><h3>Rechtliches</h3><ul><li><a href="../privacy.html">Datenschutzerklärung</a></li><li><a href="../terms.html">AGB</a></li></ul></div>
                 <div class="footer-links"><h3>Kontakt</h3><ul><li><a href="#" class="mailto mailto-self" data-email-user="info" data-email-host="villa-pomona-bled.com">[email]</a></li><li><a href="tel:+38651603858" class="phone-protected" data-phone="+386 51 603 858">+386 51 *** ***</a></li></ul></div>
             </div>
@@ -613,7 +622,7 @@
         </div>
     </footer>
 
-    <script src="../script.js" defer></script>
+    <script src="../script.js?v=room-choice" defer></script>
 <script>
 (function(){
   function em(el){var u=el.getAttribute('data-email-user')||'',h=el.getAttribute('data-email-host')||'';return u&&h?u+'@'+h:'';}

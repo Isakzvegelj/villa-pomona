@@ -103,7 +103,7 @@
     </script>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0f8eb45b9e884118b55e8c2ccd7ce14e"}'></script>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=room-choice">
     <script>
         (function(){
             var t = localStorage.getItem('theme');
@@ -159,14 +159,23 @@
 
     <section class="section booking-section" id="book"><div class="container">
                 <div class="contact-form-wrapper">
-                    <div class="booking-intro" id="bookingHeading">
-                        <p class="booking-kicker">Sobe in hiška ob bazenu</p>
-                        <h2>Preverite datume in razpoložljivost</h2>
-                        <p>Izberite nastanitev, nato datume in število gostov. Pred potrditvijo preverite ceno in pogoje.</p>
+                    <div class="booking-intro" id="bookingHeading" tabindex="-1">
+                        <h2>Izberite sobo</h2>
+                        <div class="booking-rooms">
+                            <a data-book-room="101" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=sl&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a514d" target="_blank" rel="noopener"><strong>101 · Deluxe</strong><small>Dvoposteljna soba</small></a>
+                            <a data-book-room="102" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=sl&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a494d" target="_blank" rel="noopener"><strong>102 · King</strong><small>Suita s pogledom na bazen</small></a>
+                            <a data-book-room="103" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=sl&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a4d4d" target="_blank" rel="noopener"><strong>103 · Queen</strong><small>Suita s pogledom na bazen</small></a>
+                            <a data-book-room="pool-house" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=sl&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0&amp;unit=5f5441304d7a554d" target="_blank" rel="noopener"><strong>Hiška ob bazenu</strong><small>Studio</small></a>
+                        </div>
+                        <div class="booking-actions">
+                            <a href="mailto:info@villa-pomona-bled.com?subject=Villa%20Pomona%20%7C%20Celotna%20vila">Povpraševanje za vilo</a>
+                            <a class="booking-open" href="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=sl&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0" target="_blank" rel="noopener">Odpri v novem zavihku ↗</a>
+                        </div>
                     </div>
                     <div class="bentral-widget" id="bentralBooking">
-                        <script src="//www.bentral.com/service/embed/booking.js?id=5f444d324e675f4e&amp;width=full&amp;lang=sl&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0"></script>
+                        <iframe title="Obrazec za rezervacijo Vile Pomona" src="https://www.bentral.com/service/embed/booking.html?id=5f444d324e675f4e&amp;width=full&amp;lang=sl&amp;key=ef32fbc68fd13b8f9e5ba7a55520e061&amp;title=0&amp;header-bg=f7f6f1&amp;header-color=234533&amp;header2-bg=f3f2eb&amp;header2-color=344b3a&amp;table-bg=ffffff&amp;table-color=344b3a&amp;btn-bg=234533&amp;btn-color=ffffff&amp;border-color=e2e3d9&amp;border-width=0" loading="lazy" width="100%" height="760"></iframe>
                     </div>
+                    <p class="booking-terms">Pred potrditvijo preverite ceno in pogoje za izbrane datume.</p>
                 </div>
     </div></section>
 
@@ -190,7 +199,7 @@
                         <ul class="suite-features">
                             <li>Zakonska postelja</li><li>Pogled na vrt</li><li>Dostop do bazena in savne</li><li>TV</li><li>Wifi</li><li>Minibar</li><li>Stroj za kavo</li><li>Grelnik vode</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Preverite razpoložljivost</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="101">Preverite razpoložljivost</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -205,7 +214,7 @@
                         <ul class="suite-features">
                             <li>Zasebni balkon</li><li>Pogled na bazen</li><li>Dostop do bazena in savne</li><li>TV</li><li>Wifi</li><li>Minibar</li><li>Stroj za kavo</li><li>Grelnik vode</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Preverite razpoložljivost</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="102">Preverite razpoložljivost</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -220,7 +229,7 @@
                         <ul class="suite-features">
                             <li>Zasebna terasa</li><li>Pogled na gore</li><li>Dostop do bazena in savne</li><li>TV</li><li>Wifi</li><li>Minibar</li><li>Stroj za kavo</li><li>Grelnik vode</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Preverite razpoložljivost</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="103">Preverite razpoložljivost</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -235,7 +244,7 @@
                         <ul class="suite-features">
                             <li>Zasebna terasa</li><li>Pametni TV</li><li>Kopalna kad</li><li>Neposreden dostop do bazena</li><li>Dostop do savne</li><li>Wifi</li><li>Minibar</li><li>Stroj za kavo</li><li>Grelnik vode</li>
                         </ul>
-                        <a href="#bookingHeading" class="btn btn-primary btn-full">Preverite razpoložljivost</a>
+                        <a href="#bookingHeading" class="btn btn-primary btn-full" data-book-room="pool-house">Preverite razpoložljivost</a>
                     </div>
                 </div>
                 <div class="suite-card reveal">
@@ -268,25 +277,25 @@
                 <details class="availability-card" data-room="Spalnica 101">
                     <summary><h3>Spalnica 101 &mdash; Dvoposteljna soba Deluxe</h3><span class="calendar-toggle"><span class="calendar-show">Prikaži koledar</span><span class="calendar-hide">Skrij koledar</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Podrsajte vstran za ogled vseh mesecev.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a514d&last=true&lang=sl&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Preverite razpoložljivost</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="101">Preverite razpoložljivost</a>
                     </div>
                 </details>
                 <details class="availability-card" data-room="Spalnica 102">
                     <summary><h3>Spalnica 102 &mdash; Suita King s pogledom na bazen</h3><span class="calendar-toggle"><span class="calendar-show">Prikaži koledar</span><span class="calendar-hide">Skrij koledar</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Podrsajte vstran za ogled vseh mesecev.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a494d&last=true&lang=sl&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Preverite razpoložljivost</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="102">Preverite razpoložljivost</a>
                     </div>
                 </details>
                 <details class="availability-card" data-room="Spalnica 103">
                     <summary><h3>Spalnica 103 &mdash; Suita Queen s pogledom na bazen</h3><span class="calendar-toggle"><span class="calendar-show">Prikaži koledar</span><span class="calendar-hide">Skrij koledar</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Podrsajte vstran za ogled vseh mesecev.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a4d4d&last=true&lang=sl&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Preverite razpoložljivost</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="103">Preverite razpoložljivost</a>
                     </div>
                 </details>
                 <details class="availability-card" data-room="Hiška ob bazenu">
                     <summary><h3>Hiška ob bazenu &mdash; Studio ob bazenu</h3><span class="calendar-toggle"><span class="calendar-show">Prikaži koledar</span><span class="calendar-hide">Skrij koledar</span><span class="calendar-chevron" aria-hidden="true"></span></span></summary>
                     <div class="calendar-panel"><p class="calendar-scroll-hint">Podrsajte vstran za ogled vseh mesecev.</p><div class="bentral-widget bentral-calendar"><script src="//www.bentral.com/service/embed/calendar.js?uid=5f5441304d7a554d&last=true&lang=sl&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script></div>
-                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn">Preverite razpoložljivost</a>
+                    <a href="#bookingHeading" class="btn btn-primary btn-full bentral-book-btn" data-book-room="pool-house">Preverite razpoložljivost</a>
                     </div>
                 </details>
             </div>
@@ -565,7 +574,7 @@
             <div class="section-header">
                 <span class="section-tag">Cenik</span>
                 <h2 class="section-title">Naš <em>cenik</em></h2>
-                <p class="section-desc">Dodatne storitve in pristojbine. Cene sob so prikazane na zgornjih karticah sob.</p>
+                <p class="section-desc">Dodatne storitve in pristojbine. Za skupno ceno v obrazcu izberite sobo in datume.</p>
             </div>
             <div class="bentral-widget bentral-pricelist">
                 <script src="//www.bentral.com/service/embed/price-list.js?id=5f444d324e675f4e&lang=sl&key=ef32fbc68fd13b8f9e5ba7a55520e061"></script>
@@ -601,7 +610,7 @@
                     <p>Mirna vila v najbolj mirni blejski soseski.</p>
                 </div>
                 <div class="footer-links"><h3>Raziščite</h3><ul><li><a href="#bedrooms">Spalnice</a></li><li><a href="#gallery">Galerija</a></li></ul></div>
-                <div class="footer-links"><h3>Obisk</h3><ul><li><a href="#location">Lokacija</a></li><li><a href="#contact">Kontakt</a></li><li><a href="#contact">Rezerviraj</a></li></ul></div>
+                <div class="footer-links"><h3>Obisk</h3><ul><li><a href="#location">Lokacija</a></li><li><a href="#contact">Kontakt</a></li><li><a href="#bedrooms">Rezerviraj</a></li></ul></div>
                 <div class="footer-links"><h3>Pravno</h3><ul><li><a href="../privacy.html">Politika zasebnosti</a></li><li><a href="../terms.html">Pogoji poslovanja</a></li></ul></div>
                 <div class="footer-links"><h3>Povezava</h3><ul><li><a href="#" class="mailto mailto-self" data-email-user="info" data-email-host="villa-pomona-bled.com">[email]</a></li><li><a href="tel:+38651603858" class="phone-protected" data-phone="+386 51 603 858">+386 51 *** ***</a></li></ul></div>
             </div>
@@ -613,7 +622,7 @@
         </div>
     </footer>
 
-    <script src="../script.js" defer></script>
+    <script src="../script.js?v=room-choice" defer></script>
 <script>
 (function(){
   function em(el){var u=el.getAttribute('data-email-user')||'',h=el.getAttribute('data-email-host')||'';return u&&h?u+'@'+h:'';}

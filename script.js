@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initParallax();
     initFooterYear();
     initMapLoad();
-    initBentralCalendarClicks();
+    initRoomBooking();
     initPhoneProtection();
     initBookingFrameTitles();
 });
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function initDarkMode() {
     var toggle = document.getElementById('themeToggle');
     if (!toggle) return;
-    var saved = localStorage.getItem('theme');
+    var saved; try { saved = localStorage.getItem('theme'); } catch (_) {}
     if (saved) {
         document.documentElement.setAttribute('data-theme', saved);
     } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -25,7 +25,7 @@ function initDarkMode() {
         var current = document.documentElement.getAttribute('data-theme');
         var next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
+        try { localStorage.setItem('theme', next); } catch (_) {}
     });
 }
 
@@ -97,7 +97,7 @@ function initScrollAnimations() {
 }
 
 function initSmoothScroll() {
-    var anchors = document.querySelectorAll('a[href^="#"]');
+    var anchors = document.querySelectorAll('a[href^="#"]:not([data-book-room])');
     for (var i = 0; i < anchors.length; i++) {
         anchors[i].addEventListener('click', function(e) {
             e.preventDefault();
@@ -105,7 +105,7 @@ function initSmoothScroll() {
             if (target) {
                 var navHeight = document.getElementById('nav').offsetHeight;
                 var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                window.scrollTo({ top: targetPosition, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
             }
         });
     }
@@ -125,26 +125,56 @@ function initParallax() {
     }, { passive: true });
 }
 
-function initBentralCalendarClicks() {
-    var contactSection = document.getElementById('contact');
-    if (!contactSection) return;
-
-    document.addEventListener('click', function(e) {
-        var card = e.target.closest('.availability-card');
-        if (!card) return;
-        if (e.target.closest('summary')) return;
-        if (e.target.closest('.bentral-book-btn')) return;
-
-        var calendar = card.querySelector('.bentral-calendar');
-        if (!calendar) return;
-
-        var target = e.target;
-        if (target.closest('.bentral-nav') || target.closest('[class*="nav"]') || target.closest('[class*="arrow"]') || target.closest('[class*="prev"]') || target.closest('[class*="next"]')) return;
-
-        var navHeight = document.getElementById('nav').offsetHeight;
-        var targetPosition = contactSection.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+// Use only the four links matched to this page's room calendars. Bentral's
+// own selector stays available for changing room or adding a second unit.
+function initRoomBooking() {
+    var section = document.getElementById('book');
+    var frame = document.querySelector('#bentralBooking iframe');
+    var fallback = document.querySelector('.booking-open');
+    var heading = document.getElementById('bookingHeading');
+    if (!section || !frame || !fallback || !heading) return;
+    var links = new Map();
+    section.querySelectorAll('.booking-rooms a').forEach(function(link) {
+        links.set(link.dataset.bookRoom, link.href);
     });
+
+    // Each unit generates a different resize identifier. Accept height only
+    // from the active provider window, including after a room change.
+    window.addEventListener('message', function(event) {
+        if (event.origin !== 'https://www.bentral.com' || event.source !== frame.contentWindow ||
+            typeof event.data !== 'string') return;
+        var match = /^[a-f0-9]{32}_(\d{1,5})$/.exec(event.data);
+        if (match && +match[1] > 0 && +match[1] < 12000) {
+            frame.style.height = (+match[1] + 30) + 'px';
+        }
+    });
+    function openRoom(key) {
+        var url = links.get(key);
+        if (!url || frame.src === url) return;
+        var next = frame.cloneNode(false);
+        next.src = url;
+        next.loading = 'eager';
+        frame.replaceWith(next);
+        frame = next;
+        fallback.href = url;
+    }
+    openRoom(new URLSearchParams(location.search).get('room'));
+    document.querySelectorAll('a[data-book-room]').forEach(function(link) {
+        link.addEventListener('click', function(event) {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (!links.has(link.dataset.bookRoom)) return;
+            event.preventDefault();
+            openRoom(link.dataset.bookRoom);
+            heading.focus({preventScroll:true});
+            heading.scrollIntoView({block:'start'});
+        });
+    });
+    var floating = document.querySelector('.mobile-booking-cta');
+    if (floating && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function(entries) {
+            floating.classList.toggle('form-visible', entries[0].isIntersecting);
+        }, {rootMargin:'-80px 0px -74px'}).observe(section);
+    }
 }
 
 function initPhoneProtection() {
