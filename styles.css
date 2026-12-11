@@ -909,3 +909,19 @@ body:has(.lightbox.active) .music-toggle, body:has(.lightbox.active) .music-stat
  .booking-actions a{font-size:.78rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Keep the provider's controls accessible even with background music playing. */
+@media(max-width:900px){
+ .mobile-booking-cta.form-visible ~ .music-toggle[aria-pressed="false"]{visibility:hidden;pointer-events:none}
+ .mobile-booking-cta.form-visible ~ .music-toggle[aria-pressed="true"]{top:8px;right:76px;bottom:auto;left:auto}
+ .mobile-booking-cta.form-visible ~ .music-toggle > [data-music-label]{top:52px;bottom:auto;left:auto;right:0}
+ .booking-actions{flex-wrap:nowrap;line-height:1.25}
+ .booking-actions a:last-child{text-align:right}
+}
+@media(max-height:650px) and (max-width:700px){
+ #book .booking-intro{scroll-margin-top:65px;margin-bottom:0}
+ #book .booking-intro h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #book .booking-rooms{gap:4px;margin-top:0}
+ #book .booking-rooms a{min-height:44px;padding:3px;line-height:1.2}
+ #book #bentralBooking{padding:4px}
+}
