@@ -148,15 +148,36 @@ function initRoomBooking() {
             frame.style.height = (+match[1] + 30) + 'px';
         }
     });
+    // The provider owns the form state. A shortcut reloads it, including
+    // when the guest changed the room using the provider's own selector.
+    var interacted = false;
+    function rememberFocus() {
+        if (document.activeElement === frame) interacted = true;
+    }
+    window.addEventListener('blur', function() {
+        rememberFocus();
+        window.setTimeout(rememberFocus, 0);
+    });
     function openRoom(key) {
         var url = links.get(key);
-        if (!url || frame.src === url) return;
+        if (!url) return false;
+        if (!interacted && frame.src === url) return true;
+        if (interacted) {
+            var messages = {
+                en: 'This shortcut clears the booking form. To keep your dates, select a room inside the form. Start over?',
+                sl: 'Ta povezava izbriše vnesene podatke. Če želite obdržati datume, izberite sobo v obrazcu. Želite začeti znova?',
+                de: 'Dieser Link setzt das Buchungsformular zurück. Wählen Sie das Zimmer im Formular aus, um Ihre Reisedaten zu behalten. Neu beginnen?'
+            };
+            if (!window.confirm(messages[document.documentElement.lang] || messages.en)) return false;
+        }
+        interacted = false;
         var next = frame.cloneNode(false);
         next.src = url;
         next.loading = 'eager';
         frame.replaceWith(next);
         frame = next;
         fallback.href = url;
+        return true;
     }
     openRoom(new URLSearchParams(location.search).get('room'));
     document.querySelectorAll('a[data-book-room]').forEach(function(link) {
@@ -164,7 +185,7 @@ function initRoomBooking() {
             if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             if (!links.has(link.dataset.bookRoom)) return;
             event.preventDefault();
-            openRoom(link.dataset.bookRoom);
+            if (!openRoom(link.dataset.bookRoom)) return;
             heading.focus({preventScroll:true});
             heading.scrollIntoView({block:'start'});
         });
