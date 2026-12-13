@@ -182,11 +182,11 @@ const pomRooms=[
 let stays=[];
 function openBook(selection=-1){
  const opt=stays[selection],isA=key==='adora',allRooms=key!=='maxis';
- const line=opt?opt.name+(opt.ref?' · '+opt.ref:''):siteName;
+ const line=opt?opt.name:siteName;
  const image=opt?opt.image:({adora:'afternoon',pomona:'pomona6',maxis:'maxis7'})[key];
  const dest=opt?'/?room='+encodeURIComponent(opt.slug)+'#book':'#book';
  show(kicker('Direct booking')+modalTitle(line)+img(image,line,'leadPhoto')+
- (allRooms?`<label class="msg">Accommodation<select id="choose"><option value="-1">All rooms</option>${stays.map((s,i)=>`<option value="${i}" ${i===selection?'selected':''}>${s.name}${s.ref?' · '+s.ref:''}</option>`).join('')}</select></label>`:list([['Sleeps','2 guests'],['Included','2 parking spaces'],['Kitchen','Coffee facilities only']]))+
+ (allRooms?`<label class="msg">Accommodation<select id="choose"><option value="-1">All rooms</option>${stays.map((s,i)=>`<option value="${i}" ${i===selection?'selected':''}>${s.name}</option>`).join('')}</select></label>`:list([['Sleeps','2 guests'],['Included','2 parking spaces'],['Kitchen','Coffee facilities only']]))+
  copy('Choose dates and guests in the booking form. You’ll see the price and conditions there before confirming.')+
  div('actions',localLink(dest,'Continue to booking','solid')+inquire(line,'Ask a question')),'side');
  if($('#choose'))$('#choose').onchange=e=>{openBook(+e.target.value);$('#choose').focus()}
@@ -195,7 +195,7 @@ function roomDetail(i){
  const s=stays[i],a=key==='adora';
  const views=a?roomPhotos[i]:pomonaPhotos(i,s),photos=views.map(v=>v[0]);
  let at=0;
- show(div('roomView',div('roomPhoto','<div id="roomPic"></div><div id="roomPager"></div>')+div('roomText',kicker((a?'Villa Adora  /  '+num(i+1):s.ref)+' · '+s.spec)+modalTitle(s.name)+copy(s.desc)+list(a?[['Space',s.area],['Sleeps','Up to '+s.guests+' guests'],['Included','Wi-Fi, air conditioning, parking']]:[['Access','Pool in season and sauna'],['Included','Wi-Fi, coffee machine, minibar'],['In the villa','Library and shared balcony']])+div('actions',action('reserve','Check dates','solid','arrow','data-at="'+i+'"')+inquire(s.name,'Ask about this room'))+note(a?'Upper floors are accessible by stairs only.':'Select '+s.ref+' in the booking form.'))),'wide');
+ show(div('roomView',div('roomPhoto','<div id="roomPic"></div><div id="roomPager"></div>')+div('roomText',kicker((a?'Villa Adora  /  '+num(i+1)+' · ':'')+s.spec)+modalTitle(s.name)+copy(s.desc)+list(a?[['Space',s.area],['Sleeps','Up to '+s.guests+' guests'],['Included','Wi-Fi, air conditioning, parking']]:[['Access','Pool in season and sauna'],['Included','Wi-Fi, coffee machine, minibar'],['In the villa','Library and shared balcony']])+div('actions',action('reserve','Check dates','solid','arrow','data-at="'+i+'"')+inquire(s.name,'Ask about this room'))+note(a?'Upper floors are accessible by stairs only.':'Select '+s.ref+' in the booking form.'))),'wide');
  step=d=>{at=(at+d+photos.length)%photos.length;$('#roomPic').innerHTML=img(photos[at],views[at][1],'fade');$('#roomPager').innerHTML=pager(at,photos.length,views[at][1])};step(0)
 }
 const roomCard=(s,i)=>`<article class="roomCard" data-room="${i}"><button data-act="room" data-at="${i}"><span class="frame">${img(s.image,s.name)}<span class="roomId">${s.ref?s.slug==='pool-house'?'Studio':s.slug:num(i+1)}</span></span><span class="roomHead">${s.name}${ico('arrow')}</span><span class="caption">${s.spec}${s.area?' &nbsp; / &nbsp; '+s.area+' &nbsp; / &nbsp; '+s.guests+' guests':''}</span></button></article>`;
@@ -211,7 +211,7 @@ pages.pomona=()=>{
  stays=pomRooms.map(([slug,name,image,spec,desc,ref])=>({name:(slug==='pool-house'?'':slug+' · ')+name,image,slug,spec,desc,ref}));
  const pool=stays[3];
  return section('bedrooms','wrap',intro('The main house','Three rooms <i>in the villa.</i>','Choose a view of the garden, a private balcony or a terrace facing the mountains. All three rooms include access to the pool in season and the sauna.')+div('roomGrid trio',stays.slice(0,3).map(roomCard).join('')))+
- section('pool-house','pair wrap poolhouse',img(pool.image,'Pool House studio','arch')+div('text',intro('Room D  /  Separate studio','A few steps <i>to the pool.</i>',pool.desc)+div('actions',action('reserve','Check Pool House dates','solid','arrow','data-at="3"')+action('room','View details','line','plus','data-at="3"'))))+
+ section('pool-house','pair wrap poolhouse',img(pool.image,'Pool House studio','arch')+div('text',intro('Pool House  /  Separate studio','A few steps <i>to the pool.</i>',pool.desc)+div('actions',action('reserve','Check Pool House dates','solid','arrow','data-at="3"')+action('room','View details','line','plus','data-at="3"'))))+
  section('entire-villa','pair edge reverse',div('text',intro('A private stay  /  Up to eight','Bring everyone <i>together.</i>','Take all three bedrooms and the Pool House. Cook together in the villa kitchen, gather in the lounge and have the pool and garden to yourselves.')+list([['Bedrooms','3 + Pool House'],['Private use','Kitchen, pool and sauna'],['Parking','Up to 5 cars']])+div('actions',inquire('the entire Villa Pomona','Enquire for the villa','solid')+ext(live+'whole-villa-bled.html','Villa information')))+div('edgePic',img('pomona15','Dining room at Villa Pomona')))+
  section('garden','wrap pair garden',div('text',intro('Life at Pomona','An afternoon <i>in the garden.</i>')+tabs('amenity',retreat.map(r=>r[1]))+'<div id="gardenText" aria-live="polite"></div>')+'<div id="retreat"></div>')+
  section('gallery','wrap galleryStrip',intro('Photographs','Around <i>Pomona.</i>')+strip('villa',[['pomona14','From the balcony'],['pomona16','Poolside'],['pomona10','The garden'],['pomona9','The shared balcony'],['pomona18','Room 102 at dusk'],['pomona-20','On the terrace'],['pomona19','Coffee'],['pomona-26','Through the villa'],['pomona11','Villa kitchen'],['pomona-whole','The pool'],['pomona-house','The villa'],...retreat.map(([s,t])=>[s,t])],6))+
