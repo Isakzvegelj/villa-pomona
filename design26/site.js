@@ -109,11 +109,11 @@ const logoA='Villa Adora';
 const templates={};
 function build(id){stage.replaceChildren();stage.removeAttribute('style');templates[id](urls[id])}
 templates.pomona=u=>{
- const stays=[['Rooms','villa01.jpg','A room in the villa','Three bedrooms to choose from, with access to the pool and sauna.','Explore rooms','#bedrooms'],['Pool House','pomona-pool-house','By the pool','Stay in a separate studio just beside the pool, with access to the sauna.','View Pool House','#bedrooms'],['Entire villa','pomona-whole','All to yourselves','Three bedrooms, the Pool House and a private pool for up to eight guests.','Plan a villa stay','#entire-villa']];
+ const stays=[['Rooms','villa01.jpg','A room in the villa','Choose from three rooms with a shared seasonal pool and sauna.','Explore rooms','#bedrooms'],['Pool House','pomona-pool-house','By the pool','Stay in a separate studio just beside the pool, with access to the sauna.','View Pool House','#bedrooms'],['Entire villa','pomona-whole','All to yourselves','Three bedrooms, the Pool House and a private pool for up to eight guests.','Plan a villa stay','#entire-villa']];
  stage.innerHTML=masthead('Villa <i>Pomona</i>',[['The pool & sauna',u+'#gallery'],['Contact',u+'#contact']])+div('split',div('copyblock',label('Bled, Slovenia')+title('Villa <i>Pomona</i>')+pick(stays.map(r=>r[0]))+status())+div('scene',visual()+div('stamp',ico('waves')+'Pool & sauna')));
  sequence(stays,([type,img,h,p,action,anchor],i)=>{
   changeImage(img,['Villa Pomona and pool','The Pool House','The villa pool'][i]);
-  appear($('.status'),el('h2','',h)+body(p)+div('actions',cta(u+(i===2?anchor:'#book'),i===2?action:'Check availability')+link(u+(i===2?'#gallery':i===1?'#pool-house':anchor),i===2?'Gallery':action,'under')))
+  appear($('.status'),el('h2','',h)+body(p)+div('actions',cta(u+(i===2?anchor:'#book'),i===2?action:'Dates & rates')+link(u+(i===2?'#gallery':i===1?'#pool-house':anchor),i===2?'Gallery':action,'under')))
  })
 };
 paths.close='M5 5l14 14M19 5 5 19';paths.menu='M2 8h20M2 16h20';paths.up='M12 21V3m-7 7 7-7 7 7';paths.save='M5 21V3h14v18l-7-5Z';
@@ -136,7 +136,7 @@ const inquire=(subject,t='Enquire',c='line')=>action('draft',t,c,'arrow','data-s
 const strip=(id,photos,limit=photos.length)=>{collections[id]=photos;return div('strip',photos.slice(0,limit).map(([file,t],i)=>action('photos',img(file,t)+`<span>${i===limit-1&&photos.length>limit?'View all '+photos.length+' photos':t}${ico('zoom')}</span>`,'shot','','data-set="'+id+'" data-at="'+i+'"')).join(''))};
 const contact=(heading,subject,desc='')=>{
  let [street,mail,tel]=addresses[key];
- return section('contact','wrap contact',div('reach',intro('Contact',heading,desc)+inquire(subject,'Prepare an enquiry','solid'))+div('address',kicker('Bled · Slovenia')+el('h3','',street+'<br>4260 Bled')+findUs()+div('ways',`<a href="mailto:${mail}">${mail}</a>`+(tel?`<a href="tel:${tel.replaceAll(' ','')}">${tel}</a>`:''))))};
+ return section('contact','wrap contact',div('reach',intro('Contact',heading,desc)+inquire(subject,'Email us','solid'))+div('address',kicker('Bled · Slovenia')+el('h3','',street+'<br>4260 Bled')+findUs()+div('ways',`<a href="mailto:${mail}">${mail}</a>`+(tel?`<a href="tel:${tel.replaceAll(' ','')}">${tel}</a>`:''))))};
 const modalTitle=t=>`<h2 class="display" id="modalHeading">${t}</h2>`;
 function show(html,type=''){
  modal.className=type;panel.innerHTML=html;modal.scrollTop=0;
@@ -149,7 +149,7 @@ function draft(subject){
  const base=sport?'Hello Isak,':key==='gallery'?'Hello Anton,':'Hello '+siteName+',';
  const ask=ai?'I’d like to explore an AI project.':sport?(subject==='Sponsorship'?'I’d like to discuss a sponsorship and see your partnership deck.':'I’d like to discuss a website project.'):(key==='gallery'&&!visit?'Could you share the price, dimensions and availability for '+subject+'?':'I’d like to ask about '+subject+'.');
  const recipient=sport?(subject==='Sponsorship'?'sponsor@isakzvegelj.com':'inquire@isakzvegelj.com'):addresses[key][1];
-  show(kicker(siteName)+modalTitle('Your enquiry')+copy(subject)+`<label class="msg">${prompt}<textarea id="msg" rows="7"></textarea></label>`+div('actions',action('copy','Copy message','solid','')+`<a class="line" id="compose">Open email app ${ico('north')}</a>`)+note('Review and send the draft in your email app.')+'<div role="status" id="copied"></div>','side');
+  show(kicker(siteName)+modalTitle('Your enquiry')+copy(subject)+`<label class="msg">${prompt}<textarea id="msg" rows="7"></textarea></label>`+div('actions',`<a class="solid" id="compose">Open email app ${ico('north')}</a>`+action('copy','Copy message','line',''))+note('Review and send the draft in your email app. You can also copy it and email '+recipient+'.')+'<div role="status" id="copied"></div>','side');
  const msg=$('#msg');
  const fields=ai?['Project idea','Who it is for','Timing']:sport?(subject==='Sponsorship'?['Brand','Partnership goals','Timing']:['Business and current website','Main goal','Budget range','Ideal launch date']):hotel?['Preferred arrival','Departure','Guests'+(subject.includes('entire Villa Pomona')?' (up to 8)':key==='maxis'?' (up to 2)':''),'Questions or requests']:visit?['Preferred day','Time']:['Further questions'];
  msg.value=base+'\n\n'+ask+'\n\n'+fields.map(f=>f+' — ').join('\n');
@@ -181,15 +181,15 @@ const pomRooms=[
 ];
 let stays=[];
 function openBook(selection=-1){
- const opt=stays[selection],isA=key==='adora',allRooms=key!=='maxis';
- const line=opt?opt.name:siteName;
- const image=opt?opt.image:({adora:'afternoon',pomona:'pomona6',maxis:'maxis7'})[key];
- const dest=opt?'/?room='+encodeURIComponent(opt.slug)+'#book':'#book';
- show(kicker('Direct booking')+modalTitle(line)+img(image,line,'leadPhoto')+
- (allRooms?`<label class="msg">Accommodation<select id="choose"><option value="-1">All rooms</option>${stays.map((s,i)=>`<option value="${i}" ${i===selection?'selected':''}>${s.name}</option>`).join('')}</select></label>`:list([['Sleeps','2 guests'],['Included','2 parking spaces'],['Kitchen','Coffee facilities only']]))+
- copy('Choose dates and guests in the booking form. You’ll see the price and conditions there before confirming.')+
- div('actions',localLink(dest,'Continue to booking','solid')+inquire(line,'Ask a question')),'side');
- if($('#choose'))$('#choose').onchange=e=>{openBook(+e.target.value);$('#choose').focus()}
+ if(modal.open)modal.close();
+ const room=stays[selection];
+ const shortcut=room&&$('.booking-rooms [data-book-room="'+room.slug+'"]');
+ // Let the existing room switcher protect dates already entered in Bentral.
+ if(shortcut){shortcut.click();return}
+ const heading=$('#bookingHeading');
+ if(location.hash!=='#bookingHeading')location.hash='bookingHeading';
+ else heading.scrollIntoView({block:'start'});
+ heading.focus({preventScroll:true});
 }
 function roomDetail(i){
  const s=stays[i],a=key==='adora';
@@ -237,7 +237,7 @@ function wireHero(){
 function heroLink(url,t,c){
  const part=url.slice(live.length),id=part.replace(/^#/,'');
  if(part.endsWith('.html'))return action('heroDetail',t,c,'');
- if(id==='book')return action('heroBook',t,c,'');
+ if(id==='book')return stage.dataset.slide==='1'?action('heroBook',t,c,''):local('bookingHeading',t,c);
  return local(id==='gallery/'?'collection':id==='contact/'?'visit':id,t,c)
 }
 function tucked(){return key==='adora'||key==='pomona'||key==='isak'}
@@ -411,7 +411,7 @@ function bootstrap(){
  if(location.hash){let dest=document.getElementById(location.hash.slice(1));if(dest)requestAnimationFrame(()=>dest.scrollIntoView({behavior:'instant'}))}
 }
 const filterFns={amenity:garden};
-const act={menu:openMenu,draft:b=>draft(b.dataset.subject),copy:copyMsg,photos:(b,i)=>viewer(b.dataset.set,i),next:()=>step?.(1),prev:()=>step?.(-1),setTheme:b=>setPreference(b.dataset.value),appearance:()=>{appearanceMenu();$('.schemeChoices [aria-pressed=true]').focus()},heroBook:()=>openBook(key==='adora'?+stage.dataset.slide-1:key==='pomona'&&stage.dataset.slide==='1'?3:-1),reserve:(b,i)=>openBook(b.dataset.at===undefined?-1:i),room:(b,i)=>roomDetail(i),openPhoto:()=>viewer('pomHero',+stage.dataset.slide),};
+const act={menu:openMenu,draft:b=>draft(b.dataset.subject),copy:copyMsg,photos:(b,i)=>viewer(b.dataset.set,i),next:()=>step?.(1),prev:()=>step?.(-1),setTheme:b=>setPreference(b.dataset.value),appearance:()=>{appearanceMenu();$('.schemeChoices [aria-pressed=true]').focus()},heroBook:()=>openBook(stage.dataset.slide==='1'?3:-1),reserve:(b,i)=>openBook(b.dataset.at===undefined?-1:i),room:(b,i)=>roomDetail(i),openPhoto:()=>viewer('pomHero',+stage.dataset.slide),};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  if(b.id==='close'){modal.close();return}
@@ -419,7 +419,7 @@ document.addEventListener('click',e=>{
   b.parentElement.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',n===b));filterFns[b.dataset.filter](+b.dataset.i);
  }
  if(Object.hasOwn(act,b.dataset.act))act[b.dataset.act](b,Number(b.dataset.at||0));
- if(b.matches('a')&&modal.open)modal.close()
+ if(b.matches('a')&&b.id!=='compose'&&modal.open)modal.close()
 });
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 modal.addEventListener('close',()=>{step=null;panel.replaceChildren()});
