@@ -99,7 +99,7 @@ function refine(){
  }else all('.mast .menuToggle,#dock .menuToggle').forEach(n=>n.insertAdjacentHTML('beforebegin',modeControl()));
  if(key==='adora'||key==='pomona'){
   collections.house=[['adora-house','Villa Adora and Bled Castle'],['shore19.jpg','The villa on the shore'],['shore65.jpg','On the balcony'],['afternoon','By the water']];
-  collections.pomHero=[['villa01.jpg','The villa and the pool'],['pomona-pool-house','Inside the Pool House'],['pomona-whole','The private garden and pool']];
+  collections.pomHero=[['villa01.webp','The villa and the pool'],['pomona-pool-house','Inside the Pool House'],['pomona-whole','The private garden and pool']];
   const launch=action('openPhoto','','inspect','zoom','aria-label="View photographs"');
   if(key==='adora')$('.foot').insertAdjacentHTML('afterbegin',launch);
   else{$('.scene').insertAdjacentHTML('beforeend',launch);$('.stamp').remove()}
@@ -109,7 +109,7 @@ const logoA='Villa Adora';
 const templates={};
 function build(id){stage.replaceChildren();stage.removeAttribute('style');templates[id](urls[id])}
 templates.pomona=u=>{
- const stays=[['Rooms','villa01.jpg','A room in the villa','Choose from three rooms with a shared seasonal pool and sauna.','Explore rooms','#bedrooms'],['Pool House','pomona-pool-house','By the pool','Stay in a separate studio just beside the pool, with access to the sauna.','View Pool House','#bedrooms'],['Entire villa','pomona-whole','All to yourselves','Three bedrooms, the Pool House and a private pool for up to eight guests.','Plan a villa stay','#entire-villa']];
+ const stays=[['Rooms','villa01.webp','A room in the villa','Choose from three rooms with a shared seasonal pool and sauna.','Explore rooms','#bedrooms'],['Pool House','pomona-pool-house','By the pool','Stay in a separate studio just beside the pool, with access to the sauna.','View Pool House','#bedrooms'],['Entire villa','pomona-whole','All to yourselves','Three bedrooms, the Pool House and a private pool for up to eight guests.','Plan a villa stay','#entire-villa']];
  stage.innerHTML=masthead('Villa <i>Pomona</i>',[['The pool & sauna',u+'#gallery'],['Contact',u+'#contact']])+div('split',div('copyblock',label('Bled, Slovenia')+title('Villa <i>Pomona</i>')+pick(stays.map(r=>r[0]))+status())+div('scene',visual()+div('stamp',ico('waves')+'Pool & sauna')));
  sequence(stays,([type,img,h,p,action,anchor],i)=>{
   changeImage(img,['Villa Pomona and pool','The Pool House','The villa pool'][i]);
