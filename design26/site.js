@@ -36,8 +36,9 @@ function link(url,label,cls=''){if(url.startsWith(live)&&url!==live&&['cta','und
 const el=(tag,cls,contents)=>'<'+tag+' class="'+cls+'">'+contents+'</'+tag+'>';
 // Widths of the resized photographs beside each original (name-w480.webp and so on); the last is the original.
 const widths={'pomona-20':[480,800,1086],'pomona-pool-house':[480,800,1200,1448],'pomona1':[480,800,1200,1448],'pomona10':[480,800,1200,1448],'pomona14':[480,800,1086],'pomona15':[480,800,1086],'pomona16':[480,800,1086],'pomona18':[480,800,1086],'pomona2':[480,800,1200,1448],'pomona3':[480,800,1200,1448],'pomona6':[480,800,1024],'pomona9':[480,800,1200,1448],'villa01':[480,800,1230]},heroSizes='(max-width: 600px) 89vw, (max-width: 1024px) 90vw, 57vw';
-const srcsetFor=name=>(widths[name]||[]).map((w,i,a)=>(i===a.length-1?urlFor(name):'/design26/photos/'+name.replace(/\.\w+$/,'')+'-w'+w+'.webp')+' '+w+'w').join(', ');
-const sized=(name,sizes)=>widths[name]?'srcset="'+srcsetFor(name)+'" sizes="'+sizes+'" ':'';
+const widthsOf=name=>widths[name.replace(/\.webp$/,'')];
+const srcsetFor=name=>(widthsOf(name)||[]).map((w,i,a)=>(i===a.length-1?urlFor(name):'/design26/photos/'+name.replace(/\.\w+$/,'')+'-w'+w+'.webp')+' '+w+'w').join(', ');
+const sized=(name,sizes)=>widthsOf(name)?'srcset="'+srcsetFor(name)+'" sizes="'+sizes+'" ':'';
 const div=(cls,c)=>el('div',cls,c), pic=(src,alt,cls='',sizes=heroSizes)=>'<img '+sized(src,sizes)+'src="'+urlFor(src)+'" alt="'+alt+'" class="'+cls+'">';
 const label=s=>el('p','eyebrow',s), title=s=>el('h1','title',s), body=s=>el('p','body',s);
 const cta=(href,txt)=>link(href,txt+ico('arrow'),'cta');
@@ -52,7 +53,7 @@ function appear(elem,html){
 function changeImage(src,alt){
  const frame=stage.querySelector('.visual');
  if(!frame||frame.dataset.last===src)return;
- const image=new Image();image.alt=alt;if(widths[src]){image.sizes=heroSizes;image.srcset=srcsetFor(src)}image.src=urlFor(src);frame.dataset.last=src;
+ const image=new Image();image.alt=alt;if(widthsOf(src)){image.sizes=heroSizes;image.srcset=srcsetFor(src)}image.src=urlFor(src);frame.dataset.last=src;
  const old=frame.querySelector('img:last-of-type');
  if(!old){frame.append(image);return}
  image.decode().catch(()=>{}).then(()=>{
