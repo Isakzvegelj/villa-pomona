@@ -14,7 +14,7 @@ const routes={
  maxis:{'stay-info':'Apartment',gallery:'Gallery',reviews:'Reviews',visit:'Bled guide',book:'Check dates'}
 }[key];
 const purposes={adora:'Plan a stay',pomona:'Plan a stay',isak:'Work with me',gallery:'Collection',maxis:'Check dates'};
-const addresses={adora:['Cesta svobode 35','evita.vilebled@gmail.com','+386 51 603 858'],pomona:['Črtomirova ulica 2','info@villa-pomona-bled.com'],gallery:['Cesta svobode 19','info@gallerybled.com','+386 40 855 755'],maxis:['Prešernova cesta 15','info@maxisbled.com']};
+const addresses={adora:['Cesta svobode 35','evita.vilebled@gmail.com','+386 51 603 858'],pomona:['Črtomirova ulica 2','info@villa-pomona-bled.com','+386 51 603 858'],gallery:['Cesta svobode 19','info@gallerybled.com','+386 40 855 755'],maxis:['Prešernova cesta 15','info@maxisbled.com']};
 document.body.dataset.site=key;
 stage.classList.add(key);
 
@@ -203,7 +203,7 @@ function roomDetail(i){
  step=d=>{at=(at+d+photos.length)%photos.length;$('#roomPic').innerHTML=img(photos[at],views[at][1],'fade');$('#roomPager').innerHTML=pager(at,photos.length,views[at][1])};step(0)
 }
 const roomCard=(s,i)=>`<article class="roomCard" data-room="${i}"><button data-act="room" data-at="${i}"><span class="frame">${img(s.image,s.name)}<span class="roomId">${s.ref?s.slug==='pool-house'?'Studio':s.slug:num(i+1)}</span></span><span class="roomHead">${s.name}${ico('arrow')}</span><span class="caption">${s.spec}${s.area?' &nbsp; / &nbsp; '+s.area+' &nbsp; / &nbsp; '+s.guests+' guests':''}</span></button></article>`;
-const bookingBand=(title,desc)=>section('dates','wrap reservation',intro('Book direct',title,desc)+div('bookActions',action('reserve','Check availability','solid')+inquire('a stay at '+siteName,'Ask a question')));
+const bookingBand=(title,desc)=>section('dates','wrap reservation',intro('Book direct',title,desc)+div('bookActions',action('reserve','Check availability','solid')+link('tel:+38651603858','Call +386 51 603 858','line')+inquire('a stay at '+siteName,'Ask a question')));
 const retreat=[
  ['pomona6','The pool','From May to September, weather permitting, the garden pool is open to guests. It’s unheated, with loungers and umbrellas along the water.'],
  ['pomona7','Sauna','Warm up after a walk in the Julian Alps. Access to the sauna is included with your stay.'],
