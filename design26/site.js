@@ -34,7 +34,11 @@ const paths={
 function ico(name){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>'}
 function link(url,label,cls=''){if(url.startsWith(live)&&url!==live&&['cta','under','inline'].includes(cls)) return heroLink(url,label,cls);return '<a target="_blank" rel="noopener noreferrer" href="'+url+'" class="'+cls+'">'+label+'</a>'}
 const el=(tag,cls,contents)=>'<'+tag+' class="'+cls+'">'+contents+'</'+tag+'>';
-const div=(cls,c)=>el('div',cls,c), pic=(src,alt,cls='')=>'<img src="'+urlFor(src)+'" alt="'+alt+'" class="'+cls+'">';
+// Widths of the resized photographs beside each original (name-w480.webp and so on); the last is the original.
+const widths={'pomona-20':[480,800,1086],'pomona-pool-house':[480,800,1200,1448],'pomona1':[480,800,1200,1448],'pomona10':[480,800,1200,1448],'pomona14':[480,800,1086],'pomona15':[480,800,1086],'pomona16':[480,800,1086],'pomona18':[480,800,1086],'pomona2':[480,800,1200,1448],'pomona3':[480,800,1200,1448],'pomona6':[480,800,1024],'pomona9':[480,800,1200,1448],'villa01':[480,800,1230]},heroSizes='(max-width: 600px) 89vw, (max-width: 1024px) 90vw, 57vw';
+const srcsetFor=name=>(widths[name]||[]).map((w,i,a)=>(i===a.length-1?urlFor(name):'/design26/photos/'+name.replace(/\.\w+$/,'')+'-w'+w+'.webp')+' '+w+'w').join(', ');
+const sized=(name,sizes)=>widths[name]?'srcset="'+srcsetFor(name)+'" sizes="'+sizes+'" ':'';
+const div=(cls,c)=>el('div',cls,c), pic=(src,alt,cls='',sizes=heroSizes)=>'<img '+sized(src,sizes)+'src="'+urlFor(src)+'" alt="'+alt+'" class="'+cls+'">';
 const label=s=>el('p','eyebrow',s), title=s=>el('h1','title',s), body=s=>el('p','body',s);
 const cta=(href,txt)=>link(href,txt+ico('arrow'),'cta');
 function masthead(brand,nav){return el('header','mast',div('brand',brand)+el('nav','',nav.map(([text,href])=>link(href,text)).join('')))}
@@ -48,7 +52,7 @@ function appear(elem,html){
 function changeImage(src,alt){
  const frame=stage.querySelector('.visual');
  if(!frame||frame.dataset.last===src)return;
- const image=new Image();image.alt=alt;image.src=urlFor(src);frame.dataset.last=src;
+ const image=new Image();image.alt=alt;if(widths[src]){image.sizes=heroSizes;image.srcset=srcsetFor(src)}image.src=urlFor(src);frame.dataset.last=src;
  const old=frame.querySelector('img:last-of-type');
  if(!old){frame.append(image);return}
  image.decode().catch(()=>{}).then(()=>{
@@ -121,7 +125,7 @@ const pages={},collections={},modal=$('#modal'),panel=$('#panel');
 const local=(id,t,c='')=>`<a href="#${id}" class="${c}">${t}</a>`;
 const ext=(url,t,c='line')=>link(url,t+ico('north'),c);
 const action=(cmd,t,c='line',icon='arrow',extra='')=>`<button class="${c}" data-act="${cmd}" ${extra}>${t}${icon?ico(icon):''}</button>`;
-const img=(name,alt='',cls='')=>`<img loading="lazy" decoding="async" class="${cls}" src="${urlFor(name)}" alt="${alt}">`;
+const img=(name,alt='',cls='')=>`<img loading="lazy" decoding="async" class="${cls}" ${sized(name,cls==='fullImg'?'100vw':'auto, (max-width: 1024px) 90vw, 45vw')}src="${urlFor(name)}" alt="${alt}">`;
 const kicker=t=>el('p','kicker',t),copy=t=>el('p','prose',t),intro=(sub,t,s='')=>div('intro',kicker(sub)+el('h2','display',t)+(s?copy(s):''));
 const section=(id,c,s)=>`<section class="${c}" id="${id}">${s}</section>`;
 const tabs=(id,opts)=>`<div class="filter" id="${id}" role="group" aria-label="Filter by ${id}">${opts.map((t,i)=>`<button aria-pressed="${i===0}" data-filter="${id}" data-i="${i}">${t}</button>`).join('')}</div>`;
