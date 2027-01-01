@@ -65,6 +65,41 @@ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Ljubljana',dat
 function after(day){return new Date(Date.parse(day+'T12:00Z')+86400000).toISOString().slice(0,10)}
 function getLang(){const l=document.documentElement.lang.split('-')[0];return langList.includes(l)?l:'en'}
 let lang=getLang(),current=CONFIG.site,root,step=0,busy=false,dialog,stamp=0,mode='enquiry',rates={};
+
+const localizedBookingLangs=["it"];
+const localizedBookingUnits={"101": "5f5441304d7a514d", "102": "5f5441304d7a494d", "103": "5f5441304d7a4d4d", "pool-house": "5f5441304d7a554d"};
+const localizedBookingProperty="pomona";
+const localizedBookingPage=CONFIG.site===localizedBookingProperty&&localizedBookingLangs.includes(location.pathname.replace(/\/$/,'').slice(1))?location.pathname.replace(/\/$/,'').slice(1):'';
+const localizedOwn=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+const localizedValidRoom=room=>localizedOwn(localizedBookingUnits,room)?room:'any';
+function localizedBookingURL(href,room,pageLang){
+ const u=new URL(href,location.href);
+ if(u.protocol!=='https:'||u.hostname!=='www.bentral.com'||u.pathname!=='/service/embed/booking.html')return null;
+ u.searchParams.set('lang',pageLang);
+ if(localizedOwn(localizedBookingUnits,room))u.searchParams.set('unit',localizedBookingUnits[room]);else u.searchParams.delete('unit');
+ return u;
+}
+function localizedBookingApply(target,room,remember){
+ const chosen=localizedValidRoom(room),pageLang=localizedBookingPage;
+ const frame=target.querySelector('iframe[src*="bentral.com/service/embed/booking.html"]');
+ const links=[...target.querySelectorAll('a[data-local-book-fallback]')];
+ const link=links[0];
+ if(!link)return false;
+ let direct=localizedBookingURL(link.href,chosen,pageLang);if(!direct)return false;
+ for(const a of links){const url=localizedBookingURL(a.href,chosen,pageLang);if(url)a.href=url.href}
+ const frameURL=frame&&localizedBookingURL(frame.src,chosen,pageLang);
+ if(frameURL){if(frame.src!==frameURL.href)frame.src=frameURL.href;frame.title=pageLang==='de'?'Buchungsformular':pageLang==='it'?'Modulo di prenotazione':'Rezervacijski obrazec'}
+ let status=target.querySelector('.adora-selected-room');
+ if(!status){status=document.createElement('p');status.className='adora-selected-room';status.setAttribute('role','status');const summary=target.querySelector('summary');if(summary)summary.after(status);else target.prepend(status)}
+ const selected=(sites[localizedBookingProperty].rooms||[]).find(x=>x[0]===chosen);
+ const hint=chosen==='any'?'':(localizedBookingProperty==='adora'&&typeof displayName==='function'&&selected?displayName(selected):selected?.[1]||'');
+ const translatedHint=localizedBookingProperty==='pomona'&&pageLang==='it'&&selected?.[3]?' (camera '+selected[3].slice(-1)+')':'';
+ status.hidden=!hint;
+ status.textContent=hint?(pageLang==='de'?'Ausgewähltes Zimmer: '+hint+'. Bitte prüfen Sie Zimmer, Reisedaten und Gästezahl. Bei einem Zimmerwechsel müssen Sie die Daten erneut eingeben.':pageLang==='it'?'Camera selezionata: '+hint+translatedHint+'. Verifica camera, date e numero di ospiti. Cambiando camera sarà necessario reinserire le date.':'Izbrana soba: '+hint+'. Preverite datume in število gostov.') : '';
+ if(remember){const page=new URL(location.href);if(chosen==='any')page.searchParams.delete('room');else page.searchParams.set('room',chosen);page.hash='book';history.replaceState(history.state,'',page.pathname+page.search+page.hash)}
+ return !!frameURL;
+}
+
 const preview=CONFIG.offline,enabled=!preview&&CONFIG.delivery===true;
 const defaults=()=>({arrival:'',departure:'',guests:'2',room:'',rate:'35',seat:'0',name:'',email:'',notes:'',company:''});
 let data=defaults();
@@ -150,7 +185,7 @@ function render(){
    $('booking').hidden=cap||special;$('booking').style.display=cap||special?'none':'';
    form.querySelector('.primary').hidden=cap;
    $('help').setAttribute('role','status');
-   $('help').textContent=cap?t(current==='maxis'?'capacity':'cap'):special?t('policy'):(unit()[3]?t('choose')+' “'+unit()[3]+'”. ':'')+t(data.arrival||data.departure?'bookHelp':'ret');
+   $('help').textContent=cap?t(current==='maxis'?'capacity':'cap'):special?t('policy'):(unit()[3]?t('choose')+' “'+(current==='pomona'&&lang==='it'?'camera '+unit()[3].slice(-1):unit()[3])+'”. ':'')+t(data.arrival||data.departure?'bookHelp':'ret');
    const links=Array.from(root.querySelectorAll('[data-change]'));let n=0;
    for(const a of links){let available=sites[a.dataset.change].rooms.some(r=>r[2]>=+data.guests);a.style.display=available?'':'none';if(available)n++}
    root.querySelector('.more').hidden=!n;
@@ -168,9 +203,20 @@ function render(){
   if(data.guests>unit()[2]||['multi','villa'].includes(data.room))return;
   
   signal('booking_click');
-  const url=new URL('https://'+(current==='adora'&&lang==='sl'?'sl.adorabled.com':s.domain)+'/');
+  const localized=current===localizedBookingProperty&&localizedBookingLangs.includes(lang);
+  const url=new URL(localized?'https://'+s.domain+'/'+lang+(current==='adora'?'':'/'):'https://'+(current==='adora'&&lang==='sl'?'sl.adorabled.com':s.domain)+'/');
   if(data.room!=='any'&&current!=='maxis')url.searchParams.set('room',data.room);
   url.hash='book';
+  const target=document.getElementById('book');
+  if(localized&&localizedBookingPage===lang&&target){
+   if(localizedBookingApply(target,data.room,true)){
+    const panel=target.querySelector('details');if(panel)panel.open=true;
+    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});target.focus({preventScroll:true});return;
+   }
+   const fallback=target.querySelector('a[data-local-book-fallback]');
+   const direct=fallback&&localizedBookingURL(fallback.href,localizedValidRoom(data.room),lang);
+   if(direct){window.open(direct.href,'_blank','noopener,noreferrer');return}
+  }
   window.open(url.href,'_blank','noopener,noreferrer')
  };
  if($('back'))$('back').onclick=()=>advance(step===1?0:1);
@@ -208,7 +254,9 @@ function show(params={}){
 }
 if(preview||document.getElementById('bled-direct')){
  if(!preview&&!breakfast())readTrip();
+ if(localizedBookingPage){const room=new URLSearchParams(location.search).get('room');if(localizedOwn(localizedBookingUnits,room))data.room=room;}
  mount(document.getElementById('bled-direct'));
+ if(localizedBookingPage){const target=document.getElementById('book');if(target)localizedBookingApply(target,data.room,false)}
 }else{
  document.addEventListener('click',e=>{
   const btn=e.target.closest?.('[data-act="draft"],[data-direct],a[href*="#book"],[data-book-room],[data-act="heroBook"],[data-act="reserve"],a[href*="bentral.com/service/embed/booking"]');
